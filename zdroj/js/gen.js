@@ -86,7 +86,7 @@ function tickTerr(dt){if(!terM)return;if(!inC()||!room){terM.visible=false;retur
  for(const m of mons)if(!m.def.fly&&!m.hid&&m.cf.mo!=='still'&&gch(...cellOf(m.x,m.z))==='Z')moveE(m,Math.sin(ZDIR[r.zd])*1.7*dt,Math.cos(ZDIR[r.zd])*1.7*dt,.3);
  if(r.sec&&!r.d[r.sec.n]&&r.clr&&(r.sq=(r.sq||0)-dt)<0){r.sq=1.6;const [x,z]=secXZ(r);puff(x,.6,z,2,'#fff3dc',.25)}}
 /* křoví zastaví každou střelu, po třech se rozpadne; ze svého křoví ven střílet jde */
-function krovi(s,i,j){const k=j*32+i;if(s.b0===undefined)s.b0=s.t<.05?k:-1;if(s.b0===k)return false;const r=room,o=r.solid[k];r.bh=r.bh||{};r.bh[k]=(r.bh[k]||0)+1;if(o)o.userData.sq=.6;const [x,z]=cellPos(i,j);burst(x,.7,z,4,['#4fae7a','#8fd07a'],{s:.14});if(r.bh[k]>2){r.g[j][i]='.';if(o){r.grp.remove(o);delete r.solid[k]}burst(x,.7,z,12,['#4fae7a','#8fd07a','#ff8fc0'],{s:.2});snd('pop')}return true}
+function krovi(s,i,j){const k=j*32+i;if(s.b0===undefined){const [u,v]=cellOf(me.x,me.z);s.b0=s.mine?(v*32+u===k?k:-1):s.t<.05?k:-1}if(s.b0===k)return false;const r=room,o=r.solid[k];r.bh=r.bh||{};r.bh[k]=(r.bh[k]||0)+1;if(o)o.userData.sq=.6;const [x,z]=cellPos(i,j);burst(x,.7,z,4,['#4fae7a','#8fd07a'],{s:.14});if(r.bh[k]>2){r.g[j][i]='.';if(o){r.grp.remove(o);delete r.solid[k]}burst(x,.7,z,12,['#4fae7a','#8fd07a','#ff8fc0'],{s:.2});snd('pop')}return true}
 
 /* ---------- tajná místnost ---------- */
 const secXZ=r=>{const [a,b]=D4.find(q=>q[2]===r.sec.n);return[r.cx+a*(r.nx-.5),r.cz+b*(r.nz-.5)]};
