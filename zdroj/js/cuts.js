@@ -44,7 +44,7 @@ const SCENY=[
   s.ga=garden(g,70,1.6,9.5,(x,z)=>Math.hypot(x+4.4,z)<2||Math.hypot(x,z+5)<1.3||Math.hypot(x-5,z+.6)<1.4||Math.hypot(x-.6,z-2.6)<1);
   block(...W2(Q,0,-5),1.1);block(...W2(Q,-4.4,.2),1.5);block(...W2(Q,5,-.6),1);return s},
  pose(s,T,t){
-  s.cr.forEach((o,i)=>sz_(o,.22+.78*popp(T,5.6+i*.22)));s.ja.forEach((o,i)=>sz_(o,popp(T,7+i*.2)*(i===2&&T>11.9?0:1)));
+  s.kz=(s.kz??1)+((hra?.42:1)-(s.kz??1))*.12;s.cr.forEach((o,i)=>sz_(o,(.22+.78*popp(T,5.6+i*.22))*s.kz));s.ja.forEach((o,i)=>sz_(o,popp(T,7+i*.2)*(i===2&&T>11.9?0:1)));
   s.ul.forEach((o,i)=>{const k=T>2.8&&T<5?Math.sin(t*38+i)*.07*kk(T,2.8,4.4):0;o.rotation.z=k;o.scale.set(1+k,1-k,1+k)});
   poseBeast(s.kr,{t,run:0});s.kr.n.head.rotation.x+=Math.sin(t*3)*.05+(T>5.2&&T<6.4?-.35*Math.sin((T-5.2)/1.2*3.14):0);sz_(s.ky,popp(T,6.1)*1.1);
   /* trpaslík se přesouvá jen ve chvíli, kdy se kamera dívá jinam */
@@ -54,8 +54,8 @@ const SCENY=[
    const H=[Math.pow(Math.sin(q),3)*2.7,6.9+(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))*.155,1.2];if(i===7){H[0]*=.3;H[1]+=1.4+Math.sin(t*5)*.5}
    const R=[Math.cos(t*.5+i*2.4)*(3+i%5),1.1+Math.sin(t*2+i)*.5+(i%3)*.4,Math.sin(t*.43+i*2.4)*(2.5+i%4)];
    let x=lerp(hx,H[0],a),y=lerp(1,H[1],a)+Math.sin(a*3.14)*1.2,z=lerp(.7,H[2],a)+Math.sin(a*3.14+i)*1.1*(1-a);x=lerp(x,R[0],b);y=lerp(y,R[1],b);z=lerp(z,R[2],b);
-   s.v.set(i,x+Math.sin(t*13+i)*.05,y+Math.cos(t*15+i*2)*.06,z,T<o?0:.95,i===7?t*6:b>0?-t*.5-i*2.4:Math.sin(t*3+i)*.6)}s.v.done();
-  s.ga(T,5.2,4.5)},
+   s.v.set(i,x+Math.sin(t*13+i)*.05,y+Math.cos(t*15+i*2)*.06,z,T<o?0:.95,i===7?t*6:b>0?-t*.5-i*2.4:Math.sin(t*3+i)*.6)}s.v.done();s.v.m.visible=!hra;
+  s.ga(hra?-1:T,5.2,4.5)},
  ev:[[2.9,()=>snd('talk')],[3.3,()=>snd('talk')],[3.8,()=>snd('hit')],[5.3,()=>snd('buc')],[7.2,()=>snd('cink')],[7.6,()=>snd('cink')],[8,()=>snd('cink')],[12.3,()=>snd('pop')]]},
 
 /* ------------------------------------------------ 1 Hvozd: obr, který spal pod mechem */

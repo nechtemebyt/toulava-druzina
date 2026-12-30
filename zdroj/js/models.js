@@ -55,6 +55,9 @@ const hat=(k,c)=>({
  masle:[[G.k(.17,.26,4),c,-.17,.42,.02,0,0,-1.57],[G.k(.17,.26,4),c,.17,.42,.02,0,0,1.57],[G.s(.08),shadeC(c,.3),0,.42,.04]],
  cylindr:[[G.c(.27,.25,.42,18),c,0,.5,-.06,-.1],[G.c(.45,.45,.045,20),c,0,.29,-.04,-.1],[G.c(.275,.265,.09,18),'#ffc93c',0,.35,-.045,-.1]],
  pirat:[[G.s(.38,16,10),c,0,.2,-.05,0,0,0,1,.8,1],[G.leaf(.52,.2,.08),c,0,.36,.2,-.25],[G.leaf(.48,.18,.08),shadeC(c,-.15),0,.35,-.28,.25],[G.s(.075),'#fff',0,.36,.3],[G.b(.18,.035,.02,.01),'#fff',0,.28,.31,0,0,.5],[G.b(.18,.035,.02,.01),'#fff',0,.28,.31,0,0,-.5]],
+ vcelar:[[G.c(.62,.66,.045,18),c,0,.2,0,.04],[G.l([[.36,0],[.36,.16],[.3,.24],[0,.27]],16),c,0,.2,0],[G.t(.36,.035),'#6b3d35',0,.25,0,1.57],...Array.from({length:16},(_,i)=>{const a=i*.3927;return Math.cos(a)>-.25?null:[G.c(.012,.012,.62,4),'#6a5a66',Math.sin(a)*.55,-.12,Math.cos(a)*.55]}).filter(Boolean),[G.t(.55,.014,2.6,20),'#6a5a66',0,-.42,0,1.57,0,3.41]],
+ tykadla:[[G.t(.36,.03,3.14,18),INK,0,.08,-.02],[G.cap(.028,.42),INK,-.15,.52,.02,.1,0,.3],[G.cap(.028,.42),INK,.15,.52,.02,.1,0,-.3],[G.s(.085),'#ffc93c',-.22,.76,.05],[G.s(.085),'#ffc93c',.22,.76,.05]],
+ vcelikor:[[G.c(.3,.26,.16,6),'#ffb000',0,.36,-.02],...[0,1,2,3,4,5].flatMap(i=>{const a=i*1.047;return[[G.c(.1,.1,.06,6),'#ffd76a',Math.sin(a)*.27,.47,Math.cos(a)*.27-.02,1.57*Math.cos(a),0,-1.57*Math.sin(a)],[G.k(.05,.2,6),'#ffb000',Math.sin(a+.52)*.27,.52,Math.cos(a+.52)*.27-.02]]}),[G.s(.07),'#ff7a2e',0,.38,.27]],
  crown:[[G.c(.27,.24,.15,14),'#ffc93c',0,.34,-.02],...[0,1,2,3,4].map(i=>[G.k(.06,.2,6),'#ffc93c',Math.sin(i*1.257)*.24,.48,Math.cos(i*1.257)*.24-.02])],
  straw:[[G.c(.66,.7,.05,18),c,0,.17,0,.05],[G.s(.33),c,0,.22,-.02,0,0,0,1,.85,1]],
  kerchief:[[G.s(.39),c,0,.07,-.06],[G.k(.16,.3),c,0,-.08,-.42,-2.4]],
@@ -65,7 +68,7 @@ const hat=(k,c)=>({
 }[k]||[]);
 /* o: skin, hair, hs, beard, coat, trim, scarf, legs, boots, hat, hatC, wide, robe, eyes */
 /* oblečení: tvar trupu, rukávy, nohavice a doplňky; c je hlavní barva, t druhá */
-const FITN=['Kabát','Šaty','Sukně a halenka','Lacláče','Vesta','Námořník','Cestovní plášť','Mikina','Zbroj','Pončo','Smoking','Zástěra'],FIT_M=[0,4,3,5,7,6,8,9,10],FIT_F=[1,2,0,3,5,7,11,6,8,9];
+const FITN=['Kabát','Šaty','Sukně a halenka','Lacláče','Vesta','Námořník','Cestovní plášť','Mikina','Zbroj','Pončo','Smoking','Zástěra','Včelka'],FIT_M=[0,4,3,5,7,6,8,9,10],FIT_F=[1,2,0,3,5,7,11,6,8,9];
 const DRESS=[[.02,-.36],[.47,-.36],[.45,-.28],[.32,-.04],[.215,.2],[.225,.36],[.16,.52],[0,.58]],SHIRT=[[.02,-.1],[.27,-.1],[.27,.0],[.25,.17],[.25,.34],[.17,.52],[0,.58]];
 const FIT=(k,c,t,w=1)=>[{},
  {prof:DRESS,sleeve:c,leg:'#f6e0d0',ex:[[G.t(.455,.04),'#fff6e6',0,-.35,0,1.57],[G.t(.22,.05),t,0,.18,0,1.57],[G.k(.1,.16,4),t,-.11,.18,.23,0,0,-1.57],[G.k(.1,.16,4),t,.11,.18,.23,0,0,1.57],[G.s(.14),c,-.27,.4,0],[G.s(.14),c,.27,.4,0]]},
@@ -78,7 +81,8 @@ const FIT=(k,c,t,w=1)=>[{},
  {top:shadeC(c,-.2),pads:'#c3cade',ex:[[G.b(.42,.36,.14,.08),'#dfe4f0',0,.29,.15,-.15],[G.s(.05),c,0,.32,.25],[G.t(.29,.05),'#8f96b0',0,.02,0,1.57]]},
  {prof:SHIRT,top:'#fff6e6',sleeve:'#fff6e6',ex:[[G.l([[.17,.52],[.3,.42],[.5,.08],[.47,.05],[.14,.46]],4),c],[G.t(.36,.03),t,0,.22,0,1.57,0,.78,1,1,1]]},
  {top:'#2f3048',sleeve:'#2f3048',leg:'#2f3048',ex:[[G.b(.17,.32,.06,.03),'#ffffff',0,.33,.2,-.2],[G.k(.08,.13,4),c,-.08,.46,.21,0,0,-1.57],[G.k(.08,.13,4),c,.08,.46,.21,0,0,1.57],[G.s(.035),c,-.18,.37,.21],[G.b(.1,.3,.05,.02),'#2f3048',-.12,.0,-.31,.2],[G.b(.1,.3,.05,.02),'#2f3048',.12,.0,-.31,.2]]},
- {prof:DRESS,top:c,sleeve:'#fff6e6',leg:'#f6e0d0',ex:[[G.b(.4,.46,.06,.05),'#fffaf0',0,-.1,.35,-.42],[G.b(.28,.24,.05,.04),'#fffaf0',0,.25,.225,-.02],[G.t(.235,.03),'#fffaf0',0,.13,0,1.57],[G.b(.14,.1,.03,.015),t,.08,-.06,.375,-.42]]}][k]||{};
+ {prof:DRESS,top:c,sleeve:'#fff6e6',leg:'#f6e0d0',ex:[[G.b(.4,.46,.06,.05),'#fffaf0',0,-.1,.35,-.42],[G.b(.28,.24,.05,.04),'#fffaf0',0,.25,.225,-.02],[G.t(.235,.03),'#fffaf0',0,.13,0,1.57],[G.b(.14,.1,.03,.015),t,.08,-.06,.375,-.42]]},
+ {prof:[[.02,-.2],[.33,-.2],[.39,0],[.36,.2],[.26,.4],[.17,.52],[0,.58]],top:'#ffc93c',sleeve:INK,leg:INK,ex:[...[[-.13,.355],[.05,.395],[.24,.345]].map(([y,r])=>[G.t(r,.05,6.283,20),INK,0,y,0,1.57]),[G.k(.09,.24,8),INK,0,-.12,-.36,-1.9],...[-1,1].flatMap(q=>[[G.leaf(.4,.03,.2),'#ffffff',q*.42,.5,-.3,0,q*.5,q*.45],[G.leaf(.28,.03,.15),'#e6f3ff',q*.36,.24,-.32,0,q*.5,q*.05]])]}][k]||{};
 const HG=(k,f)=>{k='h'+k;return GC[k]||(GC[k]=merge(f()))};
 function human(o){const F=FIT(o.fit||0,o.coat||'#ff5d4d',o.scarf||'#ffc93c');if(F.cape)o={...o,cape:F.cape};if(F.pads)o={...o,pads:F.pads};if(F.leg)o={...o,legs:F.leg};const m=o.mat||toon({keep:o.keep??0}),K_=(...a)=>JSON.stringify(a),g=new T.Group(),n={},c=o.coat||'#ff5d4d',w=o.wide||1;
  const body=node(g,0,0,0);n.body=body;const hips=node(body,0,.62,0);n.hips=hips;
@@ -88,7 +92,7 @@ function human(o){const F=FIT(o.fit||0,o.coat||'#ff5d4d',o.scarf||'#ffc93c');if(
  n.torso=node(hips,0,0,0,HG(K_('t',o.fit,o.robe?1:0,c,o.scarf,w,o.trim,o.apron,o.pads),()=>[[G.l(prof,18),F.top||c,0,0,0,0,0,0,w,1,w*.86],...(F.ex||[]),[G.t(.27*w,.045),o.trim||'#6b3d35',0,.14,0,1.57,0,0,1,.86,1],[G.b(.13,.12,.05,.03),'#ffc93c',0,.14,.245*w],...(o.apron?[[G.b(.34,.5,.06,.05),o.apron,0,.1,.24*w,-.15]]:[]),...(o.pads?[[G.s(.17),o.pads,-.29*w,.44,0,0,0,0,1,.75,1],[G.s(.17),o.pads,.29*w,.44,0,0,0,0,1,.75,1],[G.b(.36,.3,.1,.05),o.pads,0,.33,.18*w,-.2]]:[])]),m);
  n.scarf=node(n.torso,0,.53,0,HG(K_('s',o.scarf),()=>[[G.t(.17,.085),o.scarf||'#ffc93c',0,0,0,1.57]]),m);
  const hc=o.hair||'#5a3327',full=o.hat&&/helm|hood|kerchief/.test(o.hat);
- n.head=node(n.torso,0,.86,0,HG(K_('d',o.skin,hc,o.hs,o.beard,o.face,o.hat,o.hatC||c,full),()=>[[G.s(.335,18,14),o.skin||'#f0bd95',0,0,0,0,0,0,1,.97,.96],[G.s(.055),shadeC(o.skin||'#f0bd95',-.12),0,-.045,.325],[G.s(.06),'#f08f7e',-.2,-.085,.25,0,0,0,1,.6,.5],[G.s(.06),'#f08f7e',.2,-.085,.25,0,0,0,1,.6,.5],...eyesAt(.02,.305,.95,.125),[G.b(.12,.03,.03,.012),shadeC(hc,-.2),-.12,.14,.3,0,0,.1],[G.b(.12,.03,.03,.012),shadeC(hc,-.2),.12,.14,.3,0,0,-.1],...(full&&![1,3,6,7,9].includes(o.hs)?[]:(HAIR[o.hs||0]||HAIR[0])(hc).filter(q=>!/straw|witch|feather|pirat|cylindr|baret|kulich/.test(o.hat)||!(q[3]>.16&&(q[4]>.05||q[3]>.28)))),...beard(o.beard,hc),...face(o.face,o.skin||'#f0bd95'),...hat(o.hat,o.hatC||c)]),m);
+ n.head=node(n.torso,0,.86,0,HG(K_('d',o.skin,hc,o.hs,o.beard,o.face,o.hat,o.hatC||c,full),()=>[[G.s(.335,18,14),o.skin||'#f0bd95',0,0,0,0,0,0,1,.97,.96],[G.s(.055),shadeC(o.skin||'#f0bd95',-.12),0,-.045,.325],[G.s(.06),'#f08f7e',-.2,-.085,.25,0,0,0,1,.6,.5],[G.s(.06),'#f08f7e',.2,-.085,.25,0,0,0,1,.6,.5],...eyesAt(.02,.305,.95,.125),[G.b(.12,.03,.03,.012),shadeC(hc,-.2),-.12,.14,.3,0,0,.1],[G.b(.12,.03,.03,.012),shadeC(hc,-.2),.12,.14,.3,0,0,-.1],...(full&&![1,3,6,7,9].includes(o.hs)?[]:(HAIR[o.hs||0]||HAIR[0])(hc).filter(q=>!/straw|witch|feather|pirat|cylindr|baret|kulich|vcelar/.test(o.hat)||!(q[3]>.16&&(q[4]>.05||q[3]>.28)))),...beard(o.beard,hc),...face(o.face,o.skin||'#f0bd95'),...hat(o.hat,o.hatC||c)]),m);
  n.head.scale.setScalar(o.big||1.2);
  const arm=()=>HG(K_('a',F.sleeve||c,o.trim,o.glove,o.skin),()=>[[G.cap(.082,.24),F.sleeve||c,0,-.17,0],[G.c(.115,.1,.1),o.trim||'#6b3d35',0,-.32,0],[G.s(.115),o.glove||o.skin||'#f0bd95',0,-.42,0]]);
  n.aL=node(n.torso,-.29*w,.4,0,arm(),m);n.aR=node(n.torso,.29*w,.4,0,arm(),m);n.hand=node(n.aR,0,-.43,0);n.off=node(n.aL,0,-.43,0);

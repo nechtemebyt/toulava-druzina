@@ -1,5 +1,5 @@
 /* Nářadí: štětec střílí kapky, váleček máchá zblízka, pero po každé třetí kapce nakreslí kruh, který bouchne */
-const PAINT=['duha',...PAL],PAINTCSS=['conic-gradient(#ff5d7a,#ffd23f,#7fd45a,#4a9df0,#a46af0,#ff5d7a)',...PAL],HANDLE=['#8a5236','#2f2742','#f4ead8','#ff5d4d','#ffc93c','#1f9e96','#4a9df0','#a146d6'];
+const PAINT=['duha',...PAL,'#ffb000'],PAINTCSS=['conic-gradient(#ff5d7a,#ffd23f,#7fd45a,#4a9df0,#a46af0,#ff5d7a)',...PAL,'radial-gradient(circle at 35% 30%,#fff3a0,#ffb000 45%,#c9720a)'],HANDLE=['#8a5236','#2f2742','#f4ead8','#ff5d4d','#ffc93c','#1f9e96','#4a9df0','#a146d6'];
 const WEP=[
  {n:'Štětec',o:'štětcem',d:'Rychlé kapky na dálku.',x:'Vyvážený, sedne ke všemu.',reg:0,rate:1,dm:1.15,
   p:'<path d="M14 9l8-7-7 8z" fill="H"/><path d="M4 20c0-6 3-9 8-10l3 3c-1 5-4 8-11 7z" fill="C"/>'},

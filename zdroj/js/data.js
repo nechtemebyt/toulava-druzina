@@ -12,9 +12,9 @@ for(const z of ZONES)if(z.ang!==null){const a=z.ang*Math.PI/180;z.shrine=[Math.c
 [[12,-50],[162,6],[40,155],[-112,106],[40,-156],[-126,-60],[3000,-128]].forEach((p,i)=>ZONES[i].set=p);ZONES[6].shrine=[3000,-62];ZONES[6].dun=[3000,-140];ZONES[6].herm=[3005,6];
 /* kdo jsou zdejší příšery a proč tu jsou */
 const LORE=[
- ['Slizouni bývali ranní rosa a houbáci prostě houby. Král z nich vypil barvu a zbyl v nich jen hlad.'],
- ['Pařezáci bývali stromy. Stojí dodnes na svých místech, jen už nevědí proč.','Ježouři se rozběhnou rovně. Uhni do strany, ne dozadu.'],
- ['Žabáci tu zpívali každý večer. Teď skáčou po všem, co ještě zpívá.','Bludičky míří tam, kde stojíš. Tak nestůj.'],
+ ['Slizouni bývali ranní rosa a houbáci prostě houby. Král z nich vypil barvu a oni zalezli do sklepení. Nahoře je teď jen ticho.'],
+ ['Pařezáci bývali stromy. Tady po nich zbyly díry v zemi a dole ve sklepení slyším šoupat kořeny.','Ježouři se rozběhnou rovně. Uhni do strany, ne dozadu.'],
+ ['Žabáci tu zpívali každý večer. Teď je slyšet jen zespoda a zpěv to není.','Bludičky míří tam, kde stojíš. Tak nestůj.'],
  ['Kaktusáci střílejí trny, protože zapomněli kvést.','Skarabové drželi slunce na nebi. Teď valí jen sebe.'],
  ['Mrazouni patří sem, do sněhu. Děti je stavěly, než zešedly. Čekají, až se vrátí.','Nemluv jim o jaru.'],
  ['Lávouni jsou kameny, které se rozbrečely. Láva jsou slzy.','Plamínky po sobě nechávají oheň. Nešlapej do něj.'],
@@ -91,11 +91,11 @@ const AT=Object.fromEntries(ACTS.map(i=>[i.id,i]));
 /* {on|ona}: text podle zvoleného oslovení */
 const g_=s=>String(s).replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,a,b)=>S.look.sex?b:a);
 const LOOK0={sex:window.__ona?1:0,skin:1,hair:window.__ona?9:0,hc:0,beard:0,coat:0,scarf:1,name:'Kresa',face:window.__ona?2:0,fit:window.__ona?1:0,hat:0,legs:0,boots:0,w0c:0,w0h:0,w1c:0,w1h:0,w2c:0,w2h:0},UPS=['forge','inn','mine','herb','hatch','tower'];
-const fresh=()=>({v:3,look:{...LOOK0},born:0,gold:0,reg:0,step:0,up:[0,0,0,0,0,0],keep:[],hero:0,heroes:[],mount:0,wep:0,mineT:0,x:0,z:8,tod:.38,play:0,kills:0,deaths:0,end:0,won:[],pg:[],run:null,t:Date.now()});
+const fresh=()=>({v:3,look:{...LOOK0},born:0,gold:0,reg:0,step:0,up:[0,0,0,0,0,0],keep:[],hero:0,heroes:[],mount:0,wep:0,m:{a:{},jar:0,tot:0,best:0,gn:0,gb:0},q:{},dek:[],unl:[],pet:'',mineT:0,x:0,z:8,tod:.38,play:0,kills:0,deaths:0,end:0,won:[],pg:[],run:null,t:Date.now()});
 function clean(o){if(!o||typeof o!=='object')return null;const f=fresh(),n=(v,d,a=0,b=1e6)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d,i=(...a)=>Math.floor(n(...a));
  const L=o.look||{};for(const k in LOOK0)f.look[k]=k==='name'?String(L.name||'Kresa').slice(0,14):i(L[k],o.look?(['face','fit'].includes(k)?0:LOOK0[k]):LOOK0[k],0,30);
  if(o.v===2){f.conv=1;return f}if(o.v!==3)return null;
- f.born=i(o.born,0,0,1);f.gold=i(o.gold,0,0,99999);f.reg=i(o.reg,0,0,7);f.step=i(o.step,0,0,2);f.up=f.up.map((_,k)=>i(o.up&&o.up[k],0,0,5));f.keep=(Array.isArray(o.keep)?o.keep:[]).filter(k=>IT[k]).slice(0,7);f.heroes=(Array.isArray(o.heroes)?o.heroes:[]).filter(h=>HEROES[h]).slice(0,9);f.hero=f.heroes.includes(o.hero)?o.hero:0;f.mount=i(o.mount,0,0,1);f.wep=i(o.wep,0,0,2);if(f.reg<[0,1,3][f.wep])f.wep=0;f.end=i(o.end,0,0,1);f.won=(Array.isArray(o.won)?o.won:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<14).slice(0,14);f.pg=(Array.isArray(o.pg)?o.pg:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<7).slice(0,7);f.kills=i(o.kills,0,0,1e9);f.deaths=i(o.deaths,0,0,1e9);f.mineT=n(o.mineT,0,0,1e9);f.play=n(o.play,0,0,1e9);f.tod=n(o.tod,.4,0,1);f.x=n(o.x,0,-9999,9999);f.z=n(o.z,8,-9999,9999);f.t=n(o.t,Date.now(),0,1e15);
+ f.born=i(o.born,0,0,1);f.gold=i(o.gold,0,0,99999);f.reg=i(o.reg,0,0,7);f.step=i(o.step,0,0,2);f.up=f.up.map((_,k)=>i(o.up&&o.up[k],0,0,5));f.keep=(Array.isArray(o.keep)?o.keep:[]).filter(k=>IT[k]).slice(0,7);f.heroes=(Array.isArray(o.heroes)?o.heroes:[]).filter(h=>HEROES[h]).slice(0,9);f.hero=f.heroes.includes(o.hero)?o.hero:0;{const m=o.m||{};for(const d of MEDY){const v=i(m.a&&m.a[d.id],0,0,9999);if(v)f.m.a[d.id]=v}for(const k of ['jar','tot','best','gn'])f.m[k]=i(m[k],0,0,99999);f.m.gb=n(m.gb,0,0,999);for(const q of UKOLY){const v=i(o.q&&o.q[q.id],0,0,2);if(v)f.q[q.id]=v}f.dek=(Array.isArray(o.dek)?o.dek:[]).filter(k=>DEK.some(d=>d.id===k)).slice(0,20);f.unl=(Array.isArray(o.unl)?o.unl:[]).filter(k=>UNL[k]).slice(0,40);f.pet=o.pet==='cmelak'?'cmelak':''}f.mount=i(o.mount,0,0,1);f.wep=i(o.wep,0,0,2);if(f.reg<[0,1,3][f.wep])f.wep=0;f.end=i(o.end,0,0,1);f.won=(Array.isArray(o.won)?o.won:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<14).slice(0,14);f.pg=(Array.isArray(o.pg)?o.pg:[]).filter(k=>Number.isInteger(k)&&k>=0&&k<7).slice(0,7);f.kills=i(o.kills,0,0,1e9);f.deaths=i(o.deaths,0,0,1e9);f.mineT=n(o.mineT,0,0,1e9);f.play=n(o.play,0,0,1e9);f.tod=n(o.tod,.4,0,1);f.x=n(o.x,0,-9999,9999);f.z=n(o.z,8,-9999,9999);f.t=n(o.t,Date.now(),0,1e15);
  const r=o.run;if(r&&typeof r==='object'&&ZONES[r.z]&&r.z<=f.reg)f.run={v:r.v===2?2:1,md:MOOD[r.md]?r.md:'',z:i(r.z,0,0,6),fl:i(r.fl,0,0,1),seed:i(r.seed,1,1,4e9),items:(Array.isArray(r.items)?r.items:[]).filter(k=>IT[k]).slice(0,60),act:AT[r.act]?r.act:'',ch:i(r.ch,0,0,9),hp:n(r.hp,6,1,40),mx:i(r.mx,6,2,40),ink:i(r.ink,0,0,20),b:Object.fromEntries(Object.keys(STAT).map(k=>[k,n(r.b&&r.b[k],0,0,60)])),got:i(r.got,0),pay:i(r.pay,0,0,20),cl:(Array.isArray(r.cl)?r.cl:[]).map(String).slice(0,40),tk:(Array.isArray(r.tk)?r.tk:[]).map(String).slice(0,80)};return f}
 let S=fresh();
 const lit=i=>i<S.reg,open_=i=>i<=S.reg;
@@ -107,6 +107,7 @@ const NPCS={
  matous:{n:'Chovatel Matouš',x:-16.5,z:7,look:{skin:'#f3cdb0',hair:'#e0a13c',hs:2,coat:'#2f9e67',trim:'#6b3d35',scarf:'#ff5d4d',hat:'straw',hatC:'#f0cf7a'}},
  lidka:{n:'Lidka',x:4.5,z:-4,sc:.72,look:{skin:'#f3cdb0',hair:'#d9622b',hs:1,coat:'#ffc93c',trim:'#ff5d4d',scarf:'#2b7fd4'}},
  zdislava:{n:'Bylinkářka Zdislava',x:9,z:-14.500,b:3,look:{skin:'#a8705a',hair:'#1d1630',hs:3,coat:'#1f9e96',trim:'#ffc93c',scarf:'#8ed46f',hat:'kerchief',hatC:'#ff8fb0',robe:1}},
+ medunka:{n:'Včelařka Medunka',x:0,z:0,look:{skin:'#eab38f',hair:'#c9853f',hs:8,face:3,coat:'#ffb52e',trim:'#6b3d35',scarf:'#fff3dc',hat:'vcelar',hatC:'#f6e6c0',apron:'#fff6e6',robe:1}},
  h1:{n:'Hajný Vendelín',z_:1,look:{skin:'#eab38f',hair:'#8a5a3a',beard:3,coat:'#2f7f5a',scarf:'#ffc93c',hat:'feather',hatC:'#6b3d35'}},
  h2:{n:'Vodník Kebule',z_:2,look:{skin:'#9fce8a',hair:'#3f8a5a',hs:3,beard:1,coat:'#3f7f5a',scarf:'#ff5d4d',hat:'straw',hatC:'#8a9a4a'}},
  h3:{n:'Karavanářka Šahrazád',z_:3,look:{skin:'#b57a55',hair:'#241b33',hs:3,coat:'#2b7fd4',trim:'#ffc93c',scarf:'#ff5d4d',hat:'hood',hatC:'#f6e8d2',robe:1}},
@@ -114,11 +115,12 @@ const NPCS={
  h5:{n:'Alchymistka Hedvika',z_:5,look:{skin:'#eab38f',hair:'#ff5d4d',hs:2,coat:'#4a3d78',trim:'#ffc93c',scarf:'#ff8a3c',apron:'#e9defc'}},
  h6:{n:'Hvězdář Kryštof',z_:6,look:{skin:'#8f5a48',hair:'#f4f0ff',hs:0,beard:2,coat:'#2b3f9a',scarf:'#ffc93c',hat:'witch',hatC:'#2b3f9a',robe:1}}};
 for(const k in NPCS){const n=NPCS[k];if(n.z_){[n.x,n.z]=ZONES[n.z_].herm}}
+{const [x,z]=ZONES[0].set,s=ZONES[0].shrine,a=Math.atan2(s[0]-x,s[1]-z),c=Math.cos(a),d=Math.sin(a),lx=-7.6,lz=3;Object.assign(NPCS.medunka,{x:x+lx*c+lz*d,z:z-lx*d+lz*c})}
 const INTRO=['Malířka nakreslila ostrov, kde lvi mluví, ryby plavou vzduchem a moře chutná po citronech. Pak nakreslila ještě jednoho kluka navíc a na barvu pro něj zapomněla.','Bydlel pod podlahou světa a poslouchal, jak se nahoře smějí. Říkal si Bezbarvý.','Jednou v noci vylezl a začal kouzla pít. Barvu schoval do zahrad pod zemí a ke každé kapce posadil strážce.','Zbyla poslední barevná vesnice. V ní ty a štětec, co našli pod Malířčinou postelí.'];
-const START=['Tak ses {probudil|probudila}. Dobře. Mám pro tebe jednu práci a nebude hezká.','Pod každým krajem je zakletá zahrada, říkáme jí sklepení. V ní sedí strážce a drží kapku barvy. Vezmi mu ji a dones ji k prameni.','Jakmile kraj dostane barvu, příšery z něj zmizí a trny pustí cestu dál. Kraj po kraji, až k němu.','Začni na Louce. Vchod je hned za plotem. A když umřeš, tak se zase probudíš tady. Už se to stalo.'];
+const START=['Tak ses {probudil|probudila}. Dobře. Mám pro tebe jednu práci a nebude hezká.','Pod každým krajem je zakletá zahrada, říkáme jí sklepení. V ní sedí strážce a drží kapku barvy. Vezmi mu ji a dones ji k prameni.','Jakmile kraj dostane barvu, ožije a trny pustí cestu dál. Kraj po kraji, až k němu.','Začni na Louce. Vchod je hned za plotem. A když umřeš, tak se zase probudíš tady. Už se to stalo.'];
 /* po obnovení kraje i */
 const AFTER=[
- ['Louka má barvu! Slyšíš? Včely. Úplně jsem zapomněla, jak jsou otravné.','Bára z klece je v hospodě. Vezmi si ji s sebou, nebo ji tam nech, je dospělá.','Trny na východě povolily. Tam je Hvozd.'],
+ ['Louka má barvu! Slyšíš? Včely. Úplně jsem zapomněla, jak jsou otravné.','Bára z klece je v hospodě. Vezmi si ji s sebou, nebo ji tam nech, je dospělá.','U úlů na Louce sedí včelařka Medunka. Stav se u ní, až budeš mít chvíli.','Trny na východě povolily. Tam je Hvozd.'],
  ['Hvozd zase dýchá. V kronice jsem hledala Bezbarvého. Je tam jen bílé místo a na něm mokrý flek.','Matouš má pro tebe něco v ohradě. Pak na jih, do Bažiny.'],
  ['Kebule říká, že Bezbarvý chodil do Bažiny koukat na svůj odraz.','Nikdy tam žádný nebyl. Dál je Poušť, na jihozápadě.'],
  ['V poušti leží hlava Malířky. Kamenná. Aspoň doufám.','Dnes v noci stál u okna Lidky někdo bílý. Jen se díval na její žlutou sukni. Teď na sever, do sněhu.'],
