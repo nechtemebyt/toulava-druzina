@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toulavá družina</title>
+<meta name="claude:search" content="A colourful hand-inked 3D action adventure in Czech, played in the browser. You explore a magical island with talking lions, crowned frogs, fish swimming through the air and a lemon-yellow sea, go down into enchanted room-by-room cellars, fling rainbow paint at monsters, collect strange items and bring colour back region by region. Bright comic storybook look. A twin-stick dungeon game with a whimsical open world.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="load">
+<canvas id="c" tabindex="0" aria-label="Herní svět"></canvas>
+<div id="hud" hidden>
+  <div id="bars"></div><div id="bub" hidden></div><div id="arrow"><i></i></div>
+  <section id="tl"><div id="hearts"></div><div id="stats"></div><p id="goal"></p><div id="inv"></div><button id="act" hidden></button></section>
+  <section id="tr"><div id="gold"><span id="coin"></span><span id="gv">0</span></div><canvas id="rooms" width="300" height="300" hidden></canvas></section>
+  <section id="boss" hidden><h2 id="bn"></h2><div class="bar"><i id="bb"></i></div></section>
+  <div id="banner"><h2></h2><p></p></div><div id="item"></div><div id="toast" role="status"></div>
+  <button id="prompt" hidden></button><button id="menuB" aria-label="Nabídka"><i></i><i></i><i></i></button>
+  <div id="joy"><i></i></div><div id="joy2"><i></i></div><button id="tRoll" class="tb" aria-label="Kotoul"></button><button id="tAct" class="tb" aria-label="Použít věc" hidden></button><button id="tMount" class="tb" aria-label="Nasednout" hidden>Jelen</button>
+</div>
+<div id="talk" hidden><img id="ti" alt=""><div><h2 id="tn"></h2><p id="tt"></p><small>Pokračuj klikem nebo mezerníkem</small></div></div>
+<main id="menu"><h1>Toulavá<br>družina</h1><p id="msub">Obkresluji ostrov</p><div id="mbtn"><div class="bar"><i id="lb"></i></div></div></main>
+<div id="over" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/render.js"></script>
+<script src="js/models.js"></script>
+<script src="js/foes.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/gen.js"></script>
+<script src="js/cellar.js"></script>
+<script src="js/magic.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
