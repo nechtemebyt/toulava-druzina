@@ -9,7 +9,7 @@ const ZONES=[
  {n:'Nebeské ostrovy',v:'na Nebeských ostrovech',ang:null,mons:['mrakoun','maska'],hor:'#f9c8d0',top:'#6f76ca',cl:'#fff0e4',wx:0,wc:'#ffffff',alb:['#f1ddb0','#f8e8c2','#dcc498','#ffd0e4'],gr:.4}];
 const DIRS=['za plotem vesnice','na východě','na jihu','na jihozápadě','na severu','na severozápadě','nad ostrovem'],NZ=7;
 for(const z of ZONES)if(z.ang!==null){const a=z.ang*Math.PI/180;z.shrine=[Math.cos(a)*138,Math.sin(a)*138];z.dun=[Math.cos(a+.24)*112,Math.sin(a+.24)*112];z.herm=[Math.cos(a-.08)*86,Math.sin(a-.08)*86]}
-ZONES[6].shrine=[3000,-62];ZONES[6].dun=[3000,-140];ZONES[6].herm=[3005,6];
+[[12,-50],[162,6],[40,155],[-112,106],[40,-156],[-126,-60],[3000,-128]].forEach((p,i)=>ZONES[i].set=p);ZONES[6].shrine=[3000,-62];ZONES[6].dun=[3000,-140];ZONES[6].herm=[3005,6];
 /* kdo jsou zdejší příšery a proč tu jsou */
 const LORE=[
  ['Slizouni bývali ranní rosa a houbáci prostě houby. Král z nich vypil barvu a zbyl v nich jen hlad.'],

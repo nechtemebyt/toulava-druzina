@@ -11,6 +11,7 @@ function rawH(x,z){const r=Math.hypot(x,z),a=Math.atan2(z,x),n1=nz(x*.03,z*.03),
  const v=Math.hypot(x-VC[0],z-VC[1]);h+=v<11?30-(11-v)*.9:30*Math.pow(sm(58,11,v),1.35);
  const e=1-sm(LAND-16+(n1-.5)*26,LAND+12,r);return h*e-(1-e)*5}
 const FLAT=[];for(let i=0;i<6;i++){FLAT.push([...ZONES[i].shrine,8,15],[...ZONES[i].dun,6,12]);if(ZONES[i].herm)FLAT.push([...ZONES[i].herm,4,9])}
+for(let i=0;i<6;i++)FLAT.push([...ZONES[i].set,12,18]);
 for(const f of FLAT)f.push(Math.max(1.3,rawH(f[0],f[1])));
 const calcH=(x,z)=>{let h=rawH(x,z);for(const f of FLAT){const d=Math.hypot(x-f[0],z-f[1]);if(d<f[3])h=lerp(h,f[4],sm(f[3],f[2],d))}return h};
 const GN=281,HF=new Float32Array(GN*GN);
@@ -82,6 +83,7 @@ async function buildWorld(prog){
    const v=Math.hypot(x-VC[0],z-VC[1]),va=Math.atan2(z-VC[1],x-VC[0]);if(zi===5&&v<60&&(v<12||Math.abs(Math.sin(va*2.5+nz(v*.1,3)*2.2))<.05+(60-v)*.0015&&nz(x*.1,z*.1)>.25)){c=lava;g=0}
    if(rd<1.7||vr<7.5){c=zi===4?[206,214,236]:zi===5?[150,104,112]:zi===3?[250,214,164]:mud;g=0}else if(rd<2.7)g*=.35;
    if(h<.75+n*.4&&zi!==5&&zi!==4){c=zi===2?[150,138,88]:sand;g*=zi===2?.6:.05}
+   if(Math.abs(x)<200)for(let q=0;q<6;q++){const d=Math.hypot(x-ZONES[q].set[0],z-ZONES[q].set[1]);if(d<13)g*=d<(q===2?6.6:5.6)?0:.22}
    al[k]=c[0];al[k+1]=c[1];al[k+2]=c[2];al[k+3]=g*255}
   if(j%60===0)await prog(.2+j/AN*.45,'Míchám barvy')}
  const at=new T.DataTexture(al,AN,AN,T.RGBAFormat);at.minFilter=at.magFilter=T.LinearFilter;at.needsUpdate=true;U.uAlb.value=at;
@@ -136,9 +138,10 @@ function skyIsles(){ISLES.forEach(([x,z,r,y],i)=>{const o=mk(merge([[G.l([[0,-r*
  const [x,z]=[SKYX,-146];add([[G.b(16,11,.4,.1),'#fbfafd',0,5.5,0],...[-6,-3,3,6].map(i=>[G.c(.12,.12,11,7),INK,i,5.5,.4,0,0,i*.004]),[G.t(3,.1,3.14),INK,0,5,.4],[G.b(.1,5,.1,.02),INK,-3,2.5,.4],[G.b(.1,5,.1,.02),INK,3,2.5,.4],[G.b(9,.1,.1,.02),INK,2,9.6,.4,0,0,.06],[G.b(5,.1,.1,.02),INK,-4,9.2,.4,0,0,-.1]],x,z,MW,0,1,12)}
 /* ---------- návrat barev ---------- */
 
-function paintPig(extra=-1){for(let j=0;j<160;j++)for(let i=0;i<160;i++){const x=((i+.5)/160-.5)*WORLD,z=((j+.5)/160-.5)*WORLD,k=(j*160+i)*4,q=zoneAt(x,z),v=sm(35,28,Math.hypot(x,z))*255;const now=q===extra?v:lit(q)?255:v;pigD[k]=now;pigD[k+1]=lit(q)?255:v}pigT.needsUpdate=true;shrines.forEach(s=>{const on=lit(s.i);s.beam.visible=!on;s.drop.scale.setScalar(on?1:.55);s.pool.visible=on;s.l.r=on?16:8})}
+/* kraj každého políčka se spočítá jednou, malování je pak okamžité */
+let PZ,PV;function paintPig(extra=-1){if(!PZ){PZ=new Uint8Array(25600);PV=new Uint8Array(25600);for(let j=0;j<160;j++)for(let i=0;i<160;i++){const x=((i+.5)/160-.5)*WORLD,z=((j+.5)/160-.5)*WORLD;PZ[j*160+i]=zoneAt(x,z);PV[j*160+i]=sm(35,28,Math.hypot(x,z))*255}}for(let j=0;j<160;j++)for(let i=0;i<160;i++){const n=j*160+i,k=n*4,q=PZ[n],v=PV[n];const now=q===extra?v:lit(q)?255:v;pigD[k]=now;pigD[k+1]=lit(q)?255:v}pigT.needsUpdate=true;shrines.forEach(s=>{const on=lit(s.i);s.beam.visible=!on;s.drop.scale.setScalar(on?1:.55);s.pool.visible=on;s.l.r=on?16:8})}
 let wave=null;function startWave(i){const [x,z]=ZONES[i].shrine;if(i<6){paintPig(i);wave={x,z,r:0,i};U.uWave.value.set(x,z,0)}else wave={x,z,r:0,i}}
-function tickWave(dt){if(!wave)return;wave.r+=dt*(16+wave.r*.55);U.uWave.value.set(wave.x,wave.z,wave.r);if(wave.r>230){U.uWave.value.z=-1;wave=null;paintPig()}}
+function tickWave(dt){if(!wave)return;wave.r+=dt*(wave.sl?4.5+wave.r*.62:16+wave.r*.55);U.uWave.value.set(wave.x,wave.z,wave.r);if(wave.r>330){U.uWave.value.z=-1;wave=null;paintPig()}}
 
 /* ---------- denní doba a nálada oblasti ---------- */
 const KEY_=[[0,'#7f8fe0','#3a3b78','#3f3f7c','#262a5c',1],[.2,'#8d97e6','#42427f','#5a4a86','#2f3468',.9],[.27,'#ffc9a0','#7d6fae','#ffb9a0','#7a86c0',.15],[.36,'#fff1d2','#7f7dbb',0,0,0],[.66,'#fff1d2','#7f7dbb',0,0,0],[.76,'#ffb07c','#7a5fa6','#ff9c80','#6a62a8',.12],[.83,'#a58fe0','#4a4288','#6a4f90','#332f6c',.8],[1,'#7f8fe0','#3a3b78','#3f3f7c','#262a5c',1]];
@@ -147,9 +150,9 @@ function tickEnv(dt,zone,me){const d=S.tod,k=Math.max(1,KEY_.findIndex(q=>q[0]>=
  envZ.hor.lerp(EC.a.set(Z.hor),q);envZ.top.lerp(EC.a.set(Z.top),q);envZ.cl.lerp(EC.a.set(Z.cl),q);
  EC.sun.set(A[1]).lerp(EC.b.set(B[1]),t);EC.sh.set(A[2]).lerp(EC.b.set(B[2]),t);const P=(x,b)=>x[3]?EC.b.set(x[b]):EC.b.copy(b===3?envZ.hor:envZ.top);EC.hor.copy(P(A,3)).lerp(P(B,3),t);EC.top.copy(P(A,4)).lerp(P(B,4),t);const nt=lerp(A[5],B[5],t);
  const rain=WX.uKind.value===1&&WX.uAmt.value>.3?.82:1;U.uSunC.value.copy(EC.sun).multiplyScalar(rain);U.uShade.value.copy(EC.sh);SKY.uNight.value=nt;SKY.uCl.value.copy(envZ.cl).lerp(EC.b.copy(EC.hor),nt*.75+.12);SKY.uTop.value.copy(EC.top);SKY.uHor.value.copy(EC.hor);
- const p=x=>me.x>1500?(lit(6)?1:.12):zone===6?1:lit(zone)||Math.hypot(me.x,me.z)<34?1:.25;SKY.uSkyP.value+=(p()-SKY.uSkyP.value)*q;
+ const p=x=>cut&&!cut.lit?.2:me.x>1500?(lit(6)?1:.12):zone===6?1:lit(zone)||Math.hypot(me.x,me.z)<34?1:.25;SKY.uSkyP.value+=(p()-SKY.uSkyP.value)*q;
  U.uFog.value.copy(EC.hor);if(SKY.uSkyP.value<1){const g=EC.hor.r*.34+EC.hor.g*.5+EC.hor.b*.16;U.uFog.value.lerp(EC.b.setRGB(lerp(.3,.93,sm(.12,.82,g)),lerp(.28,.91,sm(.12,.82,g)),lerp(.38,.9,sm(.12,.82,g))),(1-SKY.uSkyP.value)*.85)}
- if(inD){U.uDark.value=1;U.uShade.value.set(THEME[flr?flr.z:0].sh).multiplyScalar(.82);U.uFog.value.set('#1c1440');U.uFogR.value.set(70,140);U.uLoc.value=1;U.uPigLoc.value=1}else{U.uDark.value=0;U.uFogR.value.set(me.x>1500?70:42,zone===2?125:175);U.uLoc.value=me.x>1500?1:0;U.uPigLoc.value=me.x>1500?(lit(6)?(wave&&wave.i===6?clamp(wave.r/60,0,1):1):.0):1}
+ if(inD){U.uDark.value=1;U.uShade.value.set(THEME[flr?flr.z:0].sh).multiplyScalar(.82);U.uFog.value.set('#1c1440');U.uFogR.value.set(70,140);U.uLoc.value=1;U.uPigLoc.value=1}else{U.uDark.value=0;U.uFogR.value.set(me.x>1500?70:42,zone===2?125:175);U.uLoc.value=me.x>1500?1:0;U.uPigLoc.value=me.x>1500?(cut&&!cut.lit?0:lit(6)?(wave&&wave.i===6?clamp(wave.r/26,0,1):1):.0):1}
  const sa=(d-.25)*Math.PI*2,day=Math.sin(sa),s=U.uSun.value;if(day>-.05)s.set(Math.cos(sa)*.75,Math.max(.32,day*.95),.42).normalize();else s.set(-.5,.75,-.35).normalize();
 const gx=Math.round(me.x*4)/4,gz=Math.round(me.z*4)/4,gy=hAt(me.x,me.z);sunL.target.position.set(gx,gy,gz);sunL.position.set(gx+s.x*110,gy+s.y*110,gz+s.z*110);gl.shadowMap.autoUpdate=!inD;worldG.visible=!inD;
  water.visible=!inD&&me.x<1500;sky.visible=!inD;if(grass)grass.visible=!inD&&me.x<1500;
