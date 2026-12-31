@@ -83,3 +83,6 @@ textarea{width:100%;height:60px;font:16px monospace;border:2.500px solid var(--i
 .rek{margin:6px 0 10px;padding:0;list-style:none;counter-reset:r}.rek li{display:flex;justify-content:space-between;padding:6px 12px;border:2px solid var(--ink);border-radius:var(--edge);background:#fff;margin:5px 0;counter-increment:r}.rek li span::before{content:counter(r)'. '}.rek .me{background:var(--gold)}#vu{word-break:break-all;user-select:all}
 @media(max-width:700px){.alb{grid-template-columns:repeat(2,1fr)}#mk{font-size:54px}#mh{font-size:16px}#side{font-size:14px}}
 #over .row.ob{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}#over .row.ob button{width:auto;min-width:86px;margin:0;padding:4px 12px}
+
+.touch #tRoz{right:30px;bottom:180px;width:56px;height:56px}.touch #tRoz svg{width:32px;height:32px}.touch #tRoz[hidden],.hra #tRoz{display:none}@media(max-height:500px){.touch #tRoz{bottom:154px;width:50px;height:50px}}
+.roz #joy,.roz #joy2,.roz #tRoll,.roz #tMount{visibility:hidden}
