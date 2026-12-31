@@ -21,7 +21,7 @@ const L2W=(q,x,y,z)=>[q.x+x*q.c+z*q.s,q.y+y,q.z-x*q.s+z*q.c];
 function many(par,g,n,o={}){const{nosh,...tO}=o,m=new T.InstancedMesh(g,toon(tO),n),d=new T.Object3D(),c=col('#fff');m.frustumCulled=false;m.castShadow=!nosh;for(let i=0;i<n;i++)m.setColorAt(i,c);par.add(m);return{m,n,d,c,set(i,x,y,z,s=1,ry=0,rx=0,rz=0){d.position.set(x,s>.004?y:-90,z);d.rotation.set(rx,ry,rz);d.scale.setScalar(Math.max(s,.001));d.updateMatrix();m.setMatrixAt(i,d.matrix)},done(){m.instanceMatrix.needsUpdate=true}}}
 const flowerG=()=>merge([[G.c(.025,.03,.36,5),'#5fb56a',0,.18,0],...[0,1,2,3,4].map(i=>[G.s(.12,8,6),'#ffffff',Math.sin(i*1.257)*.15,.38,Math.cos(i*1.257)*.15,0,0,0,1,.4,1]),[G.s(.085,8,6),'#fff3a0',0,.41,0]]);
 /* kytky, které po vybarvení vyrostou v kruzích od středu */
-function garden(par,n,r0,r1,skip){const f=many(par,flowerG(),n,{nosh:1}),P=[];for(let i=0,t=0;P.length<n&&t<n*30;t++){const a=srr(0,6.283),r=Math.sqrt(srr(r0*r0,r1*r1)),x=Math.cos(a)*r,z=Math.sin(a)*r;if(skip&&skip(x,z))continue;P.push([x,z,srr(.9,1.7),r]);f.m.setColorAt(i,f.c.set(PAL[i++%PAL.length]))}return(T,t0,sp=5)=>{P.forEach(([x,z,s,r],i)=>f.set(i,x,0,z,popp(T,t0+(r-r0)/sp)*s,i,Math.sin(time*1.5+i)*.08));f.done()}}
+function garden(par,n,r0,r1,skip){const f=many(par,flowerG(),n,{nosh:1}),P=[];for(let i=0,t=0;P.length<n&&t<n*30;t++){const a=srr(0,6.283),r=Math.sqrt(srr(r0*r0,r1*r1)),x=Math.cos(a)*r,z=Math.sin(a)*r;if(skip&&skip(x,z))continue;P.push([x,z,srr(.9,1.7),r]);f.m.setColorAt(i,f.c.set(PAL[i++%PAL.length]))}/* po scéně se většina květin zase schová, zůstane jich pár */let tc=-99;return(T,t0,sp=5)=>{if(cut)tc=time;const kk=clamp(1-(time-tc-4)/6,0,1);P.forEach(([x,z,s,r],i)=>f.set(i,x,0,z,popp(T,t0+(r-r0)/sp)*s*(i%4?kk:1),i,Math.sin(time*1.5+i)*.08));f.done()}}
 const waterD=(r,c,c2)=>merge([[G.c(r,r,.08,34),c,0,.0,0],[G.c(r*.72,r*.72,.09,30),c2,.2,.01,.1],...[0,1,2].map(i=>[G.t(r*(.25+i*.2),.025,2.2+i*.4,20),'#ffffff',0,.06,0,1.57,0,i*2])]);
 const stones=(r,n,c)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283,s=.35+((i*37)%7)*.05;return blob(Math.cos(a)*r,.08,Math.sin(a)*r,s,i%3?c:shadeC(c,.18),.7)});
 
@@ -54,6 +54,7 @@ const SCENY=[
    const H=[Math.pow(Math.sin(q),3)*2.7,6.9+(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))*.155,1.2];if(i===7){H[0]*=.3;H[1]+=1.4+Math.sin(t*5)*.5}
    const R=[Math.cos(t*.5+i*2.4)*(3+i%5),1.1+Math.sin(t*2+i)*.5+(i%3)*.4,Math.sin(t*.43+i*2.4)*(2.5+i%4)];
    let x=lerp(hx,H[0],a),y=lerp(1,H[1],a)+Math.sin(a*3.14)*1.2,z=lerp(.7,H[2],a)+Math.sin(a*3.14+i)*1.1*(1-a);x=lerp(x,R[0],b);y=lerp(y,R[1],b);z=lerp(z,R[2],b);
+   /* po scéně zůstanou u úlů jen tři */if(T>900){if(i>2){s.v.set(i,0,-90,0,0);continue}x=hx+Math.cos(t*.7+i*2.1)*1.1;y=1.3+Math.sin(t*1.3+i)*.3;z=.9+Math.sin(t*.9+i*2)*.7}
    s.v.set(i,x+Math.sin(t*13+i)*.05,y+Math.cos(t*15+i*2)*.06,z,T<o?0:.95,i===7?t*6:b>0?-t*.5-i*2.4:Math.sin(t*3+i)*.6)}s.v.done();s.v.m.visible=!hra;
   s.ga(hra?-1:T,5.2,4.5)},
  ev:[[2.9,()=>snd('talk')],[3.3,()=>snd('talk')],[3.8,()=>snd('hit')],[5.3,()=>snd('buc')],[7.2,()=>snd('cink')],[7.6,()=>snd('cink')],[8,()=>snd('cink')],[12.3,()=>snd('pop')]]},
@@ -132,7 +133,7 @@ const SCENY=[
   s.ka.visible=T>4.55&&T<5.2;{const q=clamp((T-4.55)/.65,0,1);s.ka.position.set(lerp(1.7,0,q),.3+Math.sin(q*3.14)*2.4,.4);s.ka.scale.setScalar(.75);s.ka.rotation.z=q*5}
   s.kr.forEach((o,i)=>{const q=(T-5.2-i*.35)/1.5;o.visible=q>0&&q<1;o.scale.setScalar(.2+Math.max(0,q)*4.1)});
   s.po.forEach((o,i)=>{const q=T-7.3-i*.24;o.position.y=1.07+(q>0&&q<.7?Math.sin(q/.7*3.14)*1.1:0);o.rotation.x=q>0&&q<.7?q*18:0;o.position.x=6.4+(q>0?Math.min(1,q/.7)*.32:0);if(q>.7||T>900)o.position.y=.83});
-  for(let i=0;i<15;i++){const q=T-7.4-(i%5)*.24-(i/5|0)*.35;if(T>900){s.du.set(i,Math.cos(t*.3+i*1.7)*(3+i%4),1.4+Math.sin(t+i)*.6,Math.sin(t*.27+i*1.7)*(3+i%3),night>.35?1:0,t+i);continue}s.du.set(i,6.4+Math.sin(q*2+i)*.5*q*.5-q*.35,1.1+q*(.8+(i%3)*.25),-.8+(i%5)*.45+Math.cos(q*1.6+i)*.3*q,q>0?popp(q,0)*1.2:0,Math.sin(q*2+i)*.8)}s.du.done();
+  for(let i=0;i<15;i++){const q=T-7.4-(i%5)*.24-(i/5|0)*.35;if(T>900){s.du.set(i,Math.cos(t*.3+i*1.7)*(3+i%4),1.4+Math.sin(t+i)*.6,Math.sin(t*.27+i*1.7)*(3+i%3),night>.35&&i%3===0?1:0,t+i);continue}s.du.set(i,6.4+Math.sin(q*2+i)*.5*q*.5-q*.35,1.1+q*(.8+(i%3)*.25),-.8+(i%5)*.45+Math.cos(q*1.6+i)*.3*q,q>0?popp(q,0)*1.2:0,Math.sin(q*2+i)*.8)}s.du.done();
   s.li.forEach((o,i)=>{sz_(o,.35+.65*popp(T,5.8+i*.16));o.position.y=.1+Math.sin(t*1.6+i)*.02});
   s.za.forEach((r,i)=>{const p=popp(T,8.9+i*.2);sz_(r.g,p*r.k);poseBeast(r,{t,run:0});const w=run?T*2.6:t*2.6,z=Math.max(0,Math.sin(w*1.2-i*1.57));if(p>=1){r.g.position.y=.12+(run?z*.5:Math.max(0,z-.7));r.g.scale.set(r.k*(1+z*.14),r.k*(1-z*.1),r.k*(1+z*.14));r.n.head.rotation.x=-z*.45}});
   /* dveře se pootevřou, někdo vykoukne a práskne jimi */
