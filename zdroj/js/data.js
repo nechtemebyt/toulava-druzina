@@ -29,7 +29,7 @@ const BUILD=[
  {id:'forge',n:'Kovárna',who:'Kovář Ctibor',from:0,q:'Dej sem ten štětec. Přikovu mu trochu vzteku.',d:'Síla napořád',f:l=>num(l*2)},
  {id:'inn',n:'Hospoda',who:'Hospoda U Poslední kapky',from:1,q:'Kdo s tebou půjde dolů?'},
  {id:'mine',n:'Důl',who:'Starý důl',from:2,q:'Dole někdo kope. Radši se neptej kdo.',d:'Kapacita dolu',f:l=>`${l*25} zlatých`},
- {id:'herb',n:'Bylinkárna',who:'Bylinkářka Zdislava',from:0,q:'Druhé srdce ti nepřišiju. Ale můžu to první nafouknout.',d:'Počet srdcí',f:l=>`${3+l}`},
+ {id:'herb',n:'Bylinkárna',who:'Bylinkářka Zdislava',from:0,q:'Druhé srdce ti nepřišiju. Ale můžu to první nafouknout.',d:'Počet srdcí',/* kolik jich opravdu máš, i s obtížností, nářadím a věcmi */f:l=>num(clamp(me.mx/2+l-S.up[3],1,12),0)},
  {id:'hatch',n:'Ohrada',who:'Chovatel Matouš',from:0},
  {id:'tower',n:'Hvězdárna',who:'Hvězdárna',from:3,q:'Hvězdy ti před cestou něco půjčí.',d:'Věc na cestu: na výběr z',f:l=>l?`${l+1} věcí`:'ničeho'}];
 
@@ -75,7 +75,10 @@ const STAT={sila:{n:'Síla',c:'#ff6a60',p:'<path d="M22 2l-1 6-9 9-5-5 9-9zM4 11
  kapky:{n:'Velikost kapek',c:'#c98af8',p:'<circle cx="14" cy="13" r="8" fill="#c98af8"/><circle cx="4" cy="6" r="2.500" fill="#c98af8"/>'},
  stesti:{n:'Štěstí',c:'#35c4b5',p:'<circle cx="8" cy="8" r="4.500" fill="#35c4b5"/><circle cx="16" cy="8" r="4.500" fill="#35c4b5"/><circle cx="8" cy="15" r="4.500" fill="#35c4b5"/><circle cx="16" cy="15" r="4.500" fill="#35c4b5"/><path d="M12 12l3 10"/>'}};
 const num=(v,sg=1)=>{v=Math.round(v*10)/10;return v===0?'0':(v<0?'−':sg?'+':'')+String(Math.abs(v)).replace('.',',')};
-const chip=(k,v)=>`<span class="sc${v<0?' neg':''}"><svg class="i" viewBox="-1 -1 26 26">${STAT[k].p}</svg>${STAT[k].n} <b>${num(v)}</b></span>`;
+const chip=(k,v)=>`<span class="sc${v<0?' neg':''}"><svg class="i" viewBox="-1 -1 26 26">${sP(k)}</svg>${sN(k)} <b>${num(v)}</b></span>`;
+/* staty se jmenují podle toho, co máš v ruce: štětec, váleček, pero */
+let SL=0;/* než se hra načte, platí základní názvy */const SW=[{},{strelba:{n:'Rychlost máchnutí',p:'<path d="M3 20C3 10 10 3 21 3l-3 5c-7 0-10 5-10 12z" fill="#5aaef5"/><path d="M13 20c0-3 1-5 4-6"/>'},dostrel:{n:'Dosah'},kapky:{n:'Šířka máchnutí',p:'<path d="M12 21L2 8a14 14 0 0 1 20 0z" fill="#c98af8"/>'}},{kapky:{n:'Velikost kouzel',p:'<circle cx="12" cy="12" r="10" fill="#c98af8"/><path d="M12 4l5 14-12-9h14L7 18z" fill="#fff"/>'}}];
+function sN(k){return((SL?SW[S.wep|0]:{})[k]||{}).n||STAT[k].n}function sP(k){return((SL?SW[S.wep|0]:{})[k]||{}).p||STAT[k].p}
 for(const i of ITEMS)i.d=`${i.e?`<span class="ef">${i.e}</span>`:''}<span class="scs">${Object.entries(i.s).map(([k,v])=>chip(k,v)).join('')}${i.hp?'<span class="sc">Srdce <b>+1</b></span>':''}</span>`;
 const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 /* věci na použití: nabíjejí se vyčištěnými místnostmi */
