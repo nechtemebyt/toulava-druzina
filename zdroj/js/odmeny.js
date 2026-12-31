@@ -10,7 +10,7 @@ function tickMini(dt){const c=cut,o=c.mini;c.t=c.T+=dt;while(c.ev<(o.ev||[]).len
  if(o.tick)o.tick(c.T,dt)}
 function endMini(){const c=cut,o=c.mini;if(o.tick)o.tick(99,0);if(o.stop)o.stop();for(const [n,x,z,ry] of c.np){n.x=x;n.z=z;n.ry=ry;n.r.g.position.set(x,hAt(x,z),z)}for(let i=0;i<40;i++)beeM.set(i,0,-90,0,0);beeM.done();me.x=c.x;me.z=c.z;me.rot=c.rot;me.y=hAt(me.x,me.z);zone=zg(me.x,me.z);S.tod=c.tod;wxOn=c.wx;chT=0;for(const f of fams)f.r.g.visible=true;if(compR)compR.r.g.visible=true;cut=null;placeAll();$('cut').hidden=true;$('cut').className='';$('hud').hidden=false;camSnap=1;I.keys={};if(c.cb)c.cb()}
 /* záběr: [od, úhel od, do, vzdálenost od, do, výška od, do, (jiný střed)] */
-function miniCam(){const c=cut,o=c.mini,H=o.cam;let k=0;while(k<H.length-1&&c.T>=H[k+1][0])k++;if(k!==c.k){c.k=k;camSnap=1}const h=H[k],q=ease(clamp((c.T-h[0])/((H[k+1]?H[k+1][0]:o.end)-h[0]),0,1)),tall=clamp(1.25/Math.max(cam.aspect,.4),1,o.tall||1.55),F=h[7]||o.F,a=lerp(h[1],h[2],q),D=lerp(h[3],h[4],q)*tall;cp_.set(F[0]+Math.sin(a)*D,F[1]+lerp(h[5],h[6],q)*(1+(tall-1)*.6),F[2]+Math.cos(a)*D);cp_.y=Math.max(cp_.y,hAt(cp_.x,cp_.z)+.7);lk.set(F[0],F[1],F[2])}
+function miniCam(){const c=cut,o=c.mini,H=o.cam;if(o.kam)return o.kam(c.T,clamp(1.25/Math.max(cam.aspect,.4),1,1.55));let k=0;while(k<H.length-1&&c.T>=H[k+1][0])k++;if(k!==c.k){c.k=k;camSnap=1}const h=H[k],q=ease(clamp((c.T-h[0])/((H[k+1]?H[k+1][0]:o.end)-h[0]),0,1)),tall=clamp(1.25/Math.max(cam.aspect,.4),1,o.tall||1.55),F=h[7]||o.F,a=lerp(h[1],h[2],q),D=lerp(h[3],h[4],q)*tall;cp_.set(F[0]+Math.sin(a)*D,F[1]+lerp(h[5],h[6],q)*(1+(tall-1)*.6),F[2]+Math.cos(a)*D);cp_.y=Math.max(cp_.y,hAt(cp_.x,cp_.z)+.7);lk.set(F[0],F[1],F[2])}
 
 /* ---------- ozdoby ---------- */
 const dilky=k=>dekG.children.filter(o=>o.userData.k===k),stred=L=>{let x=0,z=0;for(const o of L){x+=o.position.x;z+=o.position.z}x/=L.length;z/=L.length;return[x,hAt(x,z),z]};
@@ -43,3 +43,42 @@ function ukazVec(id,cb){const [x,z]=mW(1.6,7),y=hAt(x,z),pet=id==='pet',O=OBLEC[
    if(T>=1.5)obleč();if(T<90){const w=clamp((T-1.5)/1.1,0,1);me.rot=a+ease(w)*6.283;vcelyKolem(T,.2,x,z,y+.6,T<1.5?1.25-T*.25:1.2+Math.min(.5,(T-1.5)*.4),T<4.6?14:0,.8)}},
   ev:pet?[[.4,()=>snd('bzz')],[1.3,()=>snd('bzz')],[2.2,()=>snd('bzz')],[3.3,()=>{snd('win');burst(x,y+2,z,18,['#ffc93c','#fff'],{v:4,vy:6,s:.18})}]]:[[.3,()=>snd('bzz')],[1.5,()=>{snd('win');burst(x,y+1.4,z,34,['#ffc93c','#fff','#ffb000'],{v:5,vy:6,s:.24})}]],
   stop:obleč},()=>{if(pet)return cb&&cb();save(1);over(`<h2>${UNL[id]}</h2><p>Necháš si ${O[0]==='w'?'tuhle barvu':'to na sobě'}? Kdykoli to změníš v pauze přes Změnit vzhled.</p><button class="hot" id="o1">Nechat</button><button id="o2">Vrátit, co bylo předtím</button>`,'must');const go=()=>{resume();save(1);if(cb)cb()};$('o1').onclick=go;$('o2').onclick=()=>{S.look[k]=by;lookKey='';buildMe();go()}})}
+
+/* ---------- let balonem ---------- */
+let mraky=null;
+const MRAK=()=>GC.letMrak=GC.letMrak||merge([blob(0,0,0,2.4,'#ffffff',.6),blob(2.1,-.2,.3,1.7,'#ffffff',.6),blob(-2.2,-.25,.1,1.8,'#f3eefc',.6),blob(.6,.7,-.5,1.7,'#ffffff',.65),blob(-.9,.3,.9,1.4,'#ffeef4',.6)]);
+function letBalonem(nahoru){if(cut||inkDir>0||inC())return;const [bx,bz]=BAL,[dx,dz]=DOK,by=hAt(bx,bz)+.15,dy=hAt(dx,dz)+.15,cil=nahoru?[SKYX-4.6,5.4]:[bx+2.6,bz-1.2],A=2.9,B=6.9,C=nahoru?9.7:9.2,E=nahoru?16.4:14.2,pet=()=>fams[0];let useky;
+ /* dráha: kde je balon v čase T */
+ const vznes=(t,y0)=>y0+.42*t*t+.12*t;
+ const kde=T=>{
+  if(nahoru){if(T<A)return[bx,T<1.3?by+Math.max(0,Math.sin(T*9))*.04*T:vznes(T-1.3,by),bz];if(T<B){const q=(T-A)/(B-A);return[bx+q*6,by+lerp(15,34,q),bz-q*5]}if(T<C){const q=(T-B)/(C-B);return[bx+6,by+lerp(52,74,q),bz-5]}
+   const q=ease(clamp((T-C)/(E-1.7-C),0,1));return[dx+lerp(-15,0,q),dy+(q<.6?lerp(-9,8.5,Math.sin(q/.6*1.571)):lerp(8.5,0,ease((q-.6)/.4))),dz+lerp(38,0,q)]}
+  if(T<A)return[dx,T<.9?dy:vznes(T-.9,dy),dz];if(T<B){const q=(T-A)/(B-A);return[dx-q*12,dy+7-q*9,dz+6+q*30]}if(T<C){const q=(T-B)/(C-B);return[bx+7,by+lerp(74,52,q),bz-6]}
+  const q=clamp((T-C)/(E-1.5-C),0,1);return[bx+lerp(9,0,ease(q)),by+30*Math.pow(1-q,2),bz-lerp(8,0,ease(q))]};
+ const uklid=()=>{if(mraky){scene.remove(mraky);mraky=null}if(pet())pet().r.g.rotation.set(0,0,0);balloon.rotation.set(0,0,0);wxOn=0};
+ snd('door');ink(()=>{clearMons();const od=nahoru?[bx,bz]:[dx,dz];me.x=od[0];me.z=od[1];
+ miniCut({let:1,F:[od[0],by,od[1]],me:od,rot:nahoru?.5:.4,end:E,tod:night>.4?.4:S.tod,
+  start(){cut.x=cil[0];cut.z=cil[1];cut.rot=nahoru?Math.PI:2.2;balloon.children[0].material=MK;mraky=new T.Group();const m=toon({keep:1});for(let i=0;i<22;i++){const o=mk(MRAK(),m);o.castShadow=o.receiveShadow=false;mraky.add(o)}scene.add(mraky)},
+  stop:uklid,
+  tick(T,dt){if(T>90)return;const p=kde(T),v=kde(T+.05),h=Math.sin(time*1.3);
+   balloon.position.set(...p);balloon.rotation.set((v[2]-p[2])*.35+h*.02,Math.sin(time*.4)*.12,-(v[0]-p[0])*.35+Math.cos(time*1.1)*.025);
+   me.x=p[0];me.z=p[2];me.y=p[1]+.12;zone=zg(me.x,me.z);
+   /* postava stojí v koši, mává a rozhlíží se */const k=pr.g;k.position.set(p[0],p[1]+.12,p[2]);k.rotation.set(balloon.rotation.x,me.rot+Math.sin(T*.9)*.45,balloon.rotation.z);k.visible=true;const ven=clamp((T-E+1.05)/.75,0,1);if(ven){k.position.set(lerp(p[0],cil[0],ven),lerp(p[1]+.12,hAt(...cil),ven)+Math.sin(ven*3.14)*1.9,lerp(p[2],cil[1],ven));k.rotation.set(0,me.rot,0)}const mav=T<A&&T>.5||T>E-2.6&&T<E-1.2;if(mav)pr.n.aR.rotation.x=-2.7+Math.sin(time*11)*.3;
+   /* mazlíček si zabral místo nahoře na balonu */const f=pet();if(f){const g=f.r.g;g.visible=true;f.x=p[0];f.z=p[2];g.position.set(p[0]-balloon.rotation.z*8.4,p[1]+8.42+(f.id==='cmelak'?.3:0),p[2]+balloon.rotation.x*8.4);g.rotation.set(0,me.rot+Math.sin(T*.7)*.6,0);poseBeast(f.r,{t:time,run:0})}
+   /* hořák */const hori=nahoru?T<A+1||T>C+.4&&T<C+3.4||T>B&&T<C&&(T*2|0)%2:T<A||T>E-3.4&&T<E-1.8;if(dt&&hori)for(let i=0;i<2;i++)part(p[0]+rnd(-.12,.12),p[1]+2.95,p[2]+rnd(-.12,.12),{vx:rnd(-.3,.3),vz:rnd(-.3,.3),vy:rnd(2.5,4.5)+(v[1]-p[1])*20,c:pick(['#ff7a2e','#ffd23f','#fff3a0']),s:rnd(.12,.24),d:rnd(.2,.4),g:0});
+   /* mraky: v prostředním záběru padají kolem, jinak plují opodál */const nebe=T>=B&&T<C;mraky.children.forEach((o,i)=>{if(nebe){const a=i*2.4,R=7+(i%5)*3.2,y=((i*5.3+(nahoru?-1:1)*(T-B)*15)%46+46)%46-23;o.visible=true;o.position.set(bx+6+Math.cos(a)*R,p[1]+y,bz-5+Math.sin(a)*R);o.scale.setScalar(1+(i%4)*.45)}else if(T>=(nahoru?C:0)&&me.x>1500){const a=i*2.4;o.visible=i<16;o.position.set(SKYX+Math.cos(a)*(34+i*3)+Math.sin(time*.1+i)*2,-13+(i%4)*3,-22+Math.sin(a)*(34+i*3));o.scale.setScalar(1.6+(i%3)*.7)}else if(T>=A&&T<B||!nahoru&&T>=C){const a=i*2.4;o.visible=i<9;o.position.set(bx+Math.cos(a)*(20+i*3),p[1]-9+(i%3)*4,bz+Math.sin(a)*(20+i*3))}else o.visible=false;o.rotation.y=i;/* mrak nesmí zakrýt kameru ani balon před ní */const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,ax=p[0]-cx,ay=p[1]+3-cy,az=p[2]-cz,ll=ax*ax+ay*ay+az*az,ox=o.position.x-cx,oy=o.position.y-cy,oz=o.position.z-cz,q=clamp((ox*ax+oy*ay+oz*az)/ll,0,1);if(ll<3600&&q<.85&&Math.hypot(ox-ax*q,oy-ay*q,oz-az*q)<o.scale.x*4.3+1.5)o.visible=false})},
+  kam(T,tall){const u=nahoru?(T<A?0:T<B?1:T<C?2:T<E-3.1?3:4):(T<A?5:T<B?6:T<C?2:T<E-2.6?7:8);if(u!==useky){useky=u;camSnap=1;chT=0}const p=kde(T);
+   const K=(a,D,h,ly,ax=0,az=0)=>{cp_.set(p[0]+Math.sin(a)*D*tall,p[1]+h,p[2]+Math.cos(a)*D*tall);lk.set(p[0]+ax,p[1]+ly,p[2]+az)};
+   if(u===0){const q=T/A;K(.75-q*.35,10.5,1.4,3.4);cp_.y=Math.max(by+1.3+q*1.2,hAt(cp_.x,cp_.z)+.8)}
+   else if(u===1){const q=(T-A)/(B-A);K(.9+q*.75,21,13+q*3,3)}
+   else if(u===2){const q=(T-B)/(C-B);K(.5+q*.5,12.5,1+q*1.5,3.8)}
+   else if(u===3){const q=(T-C)/(E-3.1-C);K(.22-q*.3,15-q*2,4.6+q*1.6,3.2,0,-8)}
+   else if(u===4){K(.62,10.5,2,3.2);cp_.y=dy+2.6}
+   else if(u===5){const q=T/A;K(.6-q*.2,11,1.4,3.4);cp_.y=dy+1.8+q}
+   else if(u===6){const q=(T-A)/(B-A);K(.35+q*.4,15,6,2.5)}
+   else if(u===7){const q=(T-C)/(E-2.6-C);K(1.1-q*.4,16,9-q*4,1)}
+   else{K(.7,10.5,2,3.2);cp_.y=by+2.4}
+   if(u!==1&&u!==7)cp_.y=Math.max(cp_.y,me.x>1500?-99:hAt(cp_.x,cp_.z)+.8)},
+  cap:nahoru?[[0,'Balon už má barvu od šesti krajů. To stačí na to, aby se nudil na zemi.'],[A,'Celý ostrov je najednou malý. A je na něm vidět, kudy jsi {prošel|prošla}.'],[B,'Nad mraky už Malířka moc nemalovala.'],[C,'Nebeské ostrovy. Zůstaly jen načrtnuté.'],[E-3,'Dál už pěšky. Mosty snad drží.']]:[[0,'Balon čekal. Neměl kam jít.'],[A,'Dolů je to stejně daleko, jen rychleji.'],[C,'Vesnice. Někdo už mává.']],
+  ev:nahoru?[[.7,()=>snd('dodge')],[1.3,()=>{snd('cink');for(let i=0;i<10;i++)puff(bx+rnd(-1.4,1.4),by+.1,bz+rnd(-1.4,1.4),1,'#e8d9b8',.4)}],[A,()=>snd('dodge')],[C,()=>snd('win')],[E-1.7,()=>{snd('bouch');shake=.25;puff(dx,dy+.1,dz,10,'#ffffff',.5)}]]:[[.9,()=>snd('dodge')],[A,()=>snd('dodge')],[C,()=>snd('dodge')],[E-1.5,()=>{snd('bouch');shake=.25;puff(bx,by+.1,bz,10,'#e8d9b8',.5)}]]
+ },()=>{clearMons();save(1);if(nahoru)yaw=0;camSnap=1;ui.goal(1)})})}
