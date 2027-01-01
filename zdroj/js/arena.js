@@ -1,0 +1,16 @@
+/* Aréna kolem vedlejších her: za kolíky a provaz se nedá vyběhnout, zem za nimi je ztmavená */
+const arY=(x,z)=>x>1500?hAt(x,z):Math.max(hAt(x,z),-.05);
+function arenaNew(h,cx,cz,R,barva){const Gr=new T.Group(),N=120,pas=(r0,r1,K,y0,y1)=>{const p=[],u=[],ix=[];for(let j=0;j<=K;j++)for(let i=0;i<=N;i++){const q=j/K,a=i/N*6.28319,r=lerp(r0,r1,q),x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r;p.push(x,arY(x,z)+lerp(y0,y1,q),z);u.push(i/N,q)}for(let j=0;j<K;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,b,b+1,a+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g};
+ const add=(g,m,o)=>{const q=new T.Mesh(g,m);q.renderOrder=o;q.castShadow=q.receiveShadow=false;Gr.add(q);return q};
+ /* ztmavená zem venku */const ven=add(pas(R,R+(cx>1500?2.5:16),cx>1500?4:36,.24,.24),fxMat('c=vec4(vec3(.1,.07,.2),.5*(1.-smoothstep(.55,1.,vU.y))*uK);',{color:'#000'}),1);
+ /* čára na zemi */const cara=add(pas(R-.2,R+.2,1,.26,.26),fxMat('float e=abs(vU.y-.5)*2.;c=vec4(e>.55?vec3(.11,.08,.16):uCol,uK);',{color:barva}),3);
+ /* světlá clona, zesílí tam, kde se k ní blížíš */const clona=add(pas(R,R,1,.1,1.5),fxMat('float d=abs(fract(vU.x-uK+.5)-.5);float b=smoothstep(.1,.0,d);float s=.6+.4*step(0.,sin(vU.x*502.6+uTime*2.));c=vec4(mix(uCol,vec3(1.),.35),(1.-vU.y)*(.16+uP*b*.75)*s);',{color:barva}),5);
+ const n=Math.round(R*1.5),L=[];for(let i=0;i<n;i++){const a=i/n*6.28319,x=cx+Math.sin(a)*R,z=cz+Math.cos(a)*R,y=arY(x,z);L.push([G.c(.08,.11,1.25,7),'#8a5a3a',x-cx,y+.55,z-cz],[G.s(.14,8,6),'#ffc93c',x-cx,y+1.24,z-cz]);
+  /* provaz s praporky */const m=(i+1)/n*6.28319,X=cx+Math.sin(m)*R,Z=cz+Math.cos(m)*R,Y=arY(X,Z);for(let j=0;j<4;j++){const P=q=>[lerp(x,X,q)-cx,lerp(y,Y,q)+1.1-Math.sin(q*3.1416)*.17,lerp(z,Z,q)-cz],p=P(j/4),q=P(j/4+.25),dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],h_=Math.hypot(dx,dz),b=Math.atan2(dx,dz);L.push([G.b(.05,.05,Math.hypot(h_,dy)+.03,.01),'#fff3dc',(p[0]+q[0])/2,(p[1]+q[1])/2,(p[2]+q[2])/2,-Math.atan2(dy,h_),b,0]);if(j)L.push([G.k(.3,.6,3),PAL[(i*3+j)%7],p[0],p[1]-.3,p[2],3.1416,a,0,1,1,.25])}}
+ const plot=new T.Mesh(merge(L),arenaNew.m=arenaNew.m||toon({keep:1,glow:.16}));plot.position.set(cx,0,cz);plot.castShadow=false;Gr.add(plot);
+ scene.add(Gr);h.ar={x:cx,z:cz,R,G:Gr,plot,ven,cara,clona,t:0,cd:0,b:0}}
+/* na okraji se postava zastaví o provaz; kdo začíná venku, toho to vtáhne dovnitř */
+function tickAr(h,dt){const A=h.ar;if(!A)return;A.t+=dt;const dx=me.x-A.x,dz=me.z-A.z,d=Math.hypot(dx,dz)||.001,lim=A.R-.55,k=Math.min(1,A.t*2.5);A.ven.material.uniforms.uK.value=A.cara.material.uniforms.uK.value=k;
+ if(d>lim){const nx=dx/d,nz=dz/d,e=d-lim,p=e>1?Math.min(e,dt*16):e;me.x-=nx*p;me.z-=nz*p;const v=me.vx*nx+me.vz*nz;if(v>0){me.vx-=nx*v;me.vz-=nz*v}if(e<1&&v>1.5){A.b=1;if(A.cd<time){A.cd=time+1.6;snd('no');plov(me.x+nx*.4,me.y+2.3,me.z+nz*.4,'Sem už ne','#fff')}}}
+ const bl=clamp(1-(A.R-d)/3.5,0,1);A.b=Math.max(bl*.75,A.b-dt*2);const U_=A.clona.material.uniforms;U_.uK.value=((Math.atan2(dx,dz)/6.28319)%1+1)%1;U_.uP.value=A.b}
+function arenaPryc(h){const A=h.ar;if(!A)return;scene.remove(A.G);A.plot.geometry.dispose();for(const q of [A.ven,A.cara,A.clona]){q.geometry.dispose();q.material.dispose()}h.ar=null}
