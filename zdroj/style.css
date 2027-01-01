@@ -125,3 +125,4 @@ body:has(#over.tlk:not([hidden])) #hud{visibility:hidden}
 .mv .raz{margin:2px auto 14px!important}
 #talk h2{white-space:nowrap}@media(max-width:700px){#talk h2{font-size:18px;padding:4px 12px 5px}}
 #mh{font-size:21px}@media(max-width:700px){#mh{font-size:17px}}
+#mw{display:block;margin:5px 0 -2px;font:800 46px/1.05 var(--lh);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}#mw[hidden]{display:none}#mw.w0{color:#8fbcff}#mw.w1{color:#ffb02e}#mw.w2{color:#ff6a5e}#mw.p{animation:bum .3s cubic-bezier(.2,1.6,.4,1)}@media(max-width:700px){#mw{font-size:34px}}
