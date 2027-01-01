@@ -124,6 +124,4 @@ textarea{width:100%;height:60px;font:16px monospace;border:2.500px solid var(--i
 body:has(#over.tlk:not([hidden])) #hud{visibility:hidden}
 .mv .raz{margin:2px auto 14px!important}
 #talk h2{white-space:nowrap}@media(max-width:700px){#talk h2{font-size:18px;padding:4px 12px 5px}}
-/* teploměr u hledání */
-.tep{display:inline-flex;gap:4px;vertical-align:-3px;margin-right:9px}.tep i{width:20px;height:20px;border:3px solid var(--ink);border-radius:7px;background:#3a2f52}.tep i.on:nth-child(1){background:#5f86ff}.tep i.on:nth-child(2){background:#7ab4ff}.tep i.on:nth-child(3){background:#6fd0d8}.tep i.on:nth-child(4){background:#ffd23f}.tep i.on:nth-child(5){background:#ff9a2e}.tep i.on:nth-child(6){background:#ff4b45}.med_x,#mh b{font-size:23px}#mh .tp1{color:#ffc24a}#mh .tp-1{color:#9cc6ff}@media(max-width:700px){.tep i{width:15px;height:15px;border-width:2.5px;border-radius:5px}#mh b{font-size:18px}}
-#mh .tp2{color:#ffe04d}
+#mh{font-size:21px}@media(max-width:700px){#mh{font-size:17px}}
