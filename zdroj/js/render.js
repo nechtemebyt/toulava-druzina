@@ -180,15 +180,17 @@ let water;function makeWater(){const g=new T.CircleGeometry(620,64).rotateX(-Mat
  c=sketch(c,max(pigment(p),smoothstep(205.,232.,length(p))));c=mix(c,uFog,fogA(vD));oC=vec4(c,1.);oN=vec4(0.,.7,vD,.33);}`}));water.position.y=0;water.frustumCulled=false;scene.add(water)}
 
 /* ---------- tráva, která se ohýbá ve větru a před hráčem ---------- */
+/* kruhy, kde tráva neroste: x, z, poloměr */const BEZT={value:Array.from({length:8},()=>new T.Vector3(9e3,9e3,0))};
 let grass;function makeGrass(n){if(grass){scene.remove(grass);grass.geometry.dispose()}
  const g=new T.InstancedBufferGeometry(),pos=[],idx=[];for(let b=0;b<3;b++){const a=b*2.1,o=b*5,cx=Math.cos(a),sz=Math.sin(a);for(const [s,t] of [[-1,0],[1,0],[-.75,.5],[.75,.5],[0,1]])pos.push(cx*s*.055+cx*.09,t,sz*s*.055+sz*.09);idx.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4)}
  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);const S=new Float32Array(n*4);for(let i=0;i<n*4;i++)S[i]=Math.random();g.setAttribute('aS',new T.InstancedBufferAttribute(S,4));g.instanceCount=n;
  const area=Math.sqrt(n/34000)*88;
- grass=new T.Mesh(g,new T.ShaderMaterial({glslVersion:T.GLSL3,lights:true,side:T.DoubleSide,uniforms:{...shared()},vertexShader:`attribute vec4 aS;varying vec3 vC,vW;varying float vD,vT;uniform sampler2D uAlb,uHgt;uniform vec3 uMe;uniform float uTime,uWind;${NOISE}
+ grass=new T.Mesh(g,new T.ShaderMaterial({glslVersion:T.GLSL3,lights:true,side:T.DoubleSide,uniforms:{...shared(),uBez:BEZT},vertexShader:`uniform vec3 uBez[8];attribute vec4 aS;varying vec3 vC,vW;varying float vD,vT;uniform sampler2D uAlb,uHgt;uniform vec3 uMe;uniform float uTime,uWind;${NOISE}
  #include <common>
  #include <shadowmap_pars_vertex>
  void main(){const float S=${area.toFixed(1)};vec2 b=uMe.xz+mod(aS.xy*S-uMe.xz,S)-S*.5;vec2 uvv=b/${WORLD}.+.5;vec4 al=texture(uAlb,uvv);float d=length(b-uMe.xz);
  float k=step(aS.z+.02,al.a*(.35+.9*vn(b*.13)))*smoothstep(S*.5,S*.36,d)*(.55+aS.w*.75);
+ for(int i=0;i<8;i++)k*=step(uBez[i].z,length(b-uBez[i].xy));
  float t=position.y;float a=aS.w*6.283;vec3 p=vec3(position.x*cos(a)-position.z*sin(a),t*.52*k,position.x*sin(a)+position.z*cos(a));p.xz*=1.6*step(.05,k);
  float wv=sin(uTime*1.7+b.x*.22+b.y*.17)+.5*sin(uTime*3.1+b.x*.7);p.xz+=vec2(.13,.07)*wv*uWind*t*t*k;
  vec2 aw=b-uMe.xz;float pu=smoothstep(1.3,.2,d);p.xz+=normalize(aw+.001)*pu*t*.55;p.y*=1.-pu*.55;
