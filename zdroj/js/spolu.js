@@ -33,7 +33,7 @@ const spTu=()=>{if(SP.on&&!SP.ok)spPis({t:'tu'})};
 async function spRozb(u,x,id){if(SP.sez!==id||u.length<29||u.length>40000)return;let tx;try{tx=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},SP.K.k,u.slice(12)))}catch(e){return}if(SP.sez===id)spPrij(tx,x)}
 function spPrij(tx,x){let m;try{m=JSON.parse(tx)}catch(e){return}const g=m&&m.g,d=m&&m.d,n=m&&m.n;if(!SP.on||typeof g!=='string'||!/^\w{4,14}$/.test(g)||g===SP.gid||typeof n!=='number'||!d||typeof d!=='object')return;const T=performance.now();
  if(SP.ok&&g!==SP.dr){if(T-SP.seen<7000){if(d.t==='tu')spPis({t:'plno',k:g});return}spPad()}
- if(!SP.ok){if(d.t==='plno'){if(d.k===SP.gid&&!SP.plno++)toast('S tímhle kódem už dva hrají. Čekám, až se uvolní místo');return}if(d.t==='ahoj'||SP.byl===g+':'+'x')return;/* našli jsme se */SP.dr=g;SP.ok=1;SP.hi=0;SP.ja=0;SP.host=SP.gid<g?1:0;SP.cis=new Set();SP.ps=0;SP.seen=T;SP.lk='';SP.tM=0;SP.rt=0;spKdo();spCip();if(SP.host)setTimeout(spRtc,1200)}
+ if(!SP.ok){if(d.t==='plno'){if(d.k===SP.gid&&!SP.plno++)toast('S tímhle kódem už dva hrají. Čekám, až se uvolní místo');return}if(d.t==='ahoj'||SP.odes===g&&d.t!=='tu')return;SP.odes='';/* našli jsme se */SP.dr=g;SP.ok=1;SP.hi=0;SP.ja=0;SP.host=SP.gid<g?1:0;SP.cis=new Set();SP.ps=0;SP.seen=T;SP.lk='';SP.tM=0;SP.rt=0;spKdo();spCip();if(SP.host)setTimeout(spRtc,1200)}
  if(SP.cis.has(n))return;SP.cis.add(n);if(SP.cis.size>600)SP.cis=new Set([...SP.cis].slice(-300));if(x>=0){SP.br=x;SP.brT=T}else SP.dcT=T;if(d.t==='s'){if(n<SP.ps)return;SP.ps=n}SP.seen=T;if(d.t==='rtc')return spRtcZ(d);if(d.t==='tu'){spKdo();return}try{spCti(d)}catch(e){console.warn('spolu',e)}}
 
 /* přímé spojení navíc: když se nenajde, nic se neděje, hraje se dál přes server */
@@ -65,7 +65,7 @@ function spCti(d){if(!d||typeof d!=='object')return;SP.seen=performance.now();co
  else if(t==='zrus'){SP.jde=null;toast(`${SP.n} teď nemůže`)}
  else if(t==='sk'){if(SP.D){SP.D.on_=spN(d.g,0,99)|0;spZiv()}}
  else if(t==='kon'){const D=SP.D;if(!D||D.on)return;D.on={w:d.w?1:0,g:spN(d.g,0,99)|0,c:spN(d.c,0,9999)};D.on_=D.on.g;if(D.on.w&&!D.ja&&hra&&hra.duel)duelKon(hra.vyhra);else if(D.ja)spVysl();else if(hra&&hra.duel)toast(`${SP.n} končí s ${D.on.g}. Stačí ${D.on.g+1}!`)}
- else if(t==='ahoj'){toast(`${SP.n}: ahoj, končím`);SP.hi=0;spPad()}}
+ else if(t==='ahoj'){toast(`${SP.n}: ahoj, končím`);SP.hi=0;SP.odes=SP.dr;spPad()}}
 
 /* ---------- druhý hráč ve světě ---------- */
 function spPostava(){const L=SP.look,k=JSON.stringify([L,SP.wep]);if(k===SP.lk)return;const s=SP.r,o=S.look;let r;
